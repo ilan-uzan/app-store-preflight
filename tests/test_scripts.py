@@ -26,7 +26,7 @@ class ScanProjectTest(unittest.TestCase):
         cls.tmp = tempfile.mkdtemp()
         cls.facts_path = os.path.join(cls.tmp, "facts.json")
         run("scan_project.py", FIXTURE, cls.facts_path)
-        with open(cls.facts_path) as f:
+        with open(cls.facts_path, encoding="utf-8") as f:
             cls.facts = json.load(f)
 
     def test_project_type(self):
@@ -64,7 +64,7 @@ class ChecksTest(unittest.TestCase):
         cls.checks_path = os.path.join(cls.tmp, "checks.json")
         out = run("build_checks.py", os.path.join(SKILL, "references"), cls.checks_path, "--strict")
         cls.build_rc = out.returncode
-        cls.data = json.load(open(cls.checks_path))
+        cls.data = json.load(open(cls.checks_path, encoding="utf-8"))
 
     def test_references_parse_cleanly(self):
         self.assertEqual(self.build_rc, 0)
@@ -85,15 +85,15 @@ class ChecksTest(unittest.TestCase):
     def test_plan_skips_only_fully_ruled_out(self):
         run_dir = tempfile.mkdtemp()
         profile = os.path.join(run_dir, "profile.json")
-        json.dump({"flags": ["iap"], "notFlags": ["vpn"], "evidence": {"vpn": "no NetworkExtension"}}, open(profile, "w"))
+        json.dump({"flags": ["iap"], "notFlags": ["vpn"], "evidence": {"vpn": "no NetworkExtension"}}, open(profile, "w", encoding="utf-8"))
         run("plan_checks.py", self.checks_path, profile, run_dir)
-        skipped = {v["id"] for v in json.load(open(os.path.join(run_dir, "verdicts", "skipped.json")))}
+        skipped = {v["id"] for v in json.load(open(os.path.join(run_dir, "verdicts", "skipped.json"), encoding="utf-8"))}
         by_id = {c["id"]: c for c in self.data["checks"]}
         for cid in skipped:
             self.assertTrue(by_id[cid]["requires"])
             self.assertTrue(all(f == "vpn" for f in by_id[cid]["requires"]), cid)
         self.assertTrue(any(by_id[c]["unit"] == "5.4" for c in skipped))
-        plan = json.load(open(os.path.join(run_dir, "plan.json")))
+        plan = json.load(open(os.path.join(run_dir, "plan.json"), encoding="utf-8"))
         kept = {i for b in plan["batches"] for i in b["checkIds"]} | {i for v in plan["asc"].values() for i in v}
         self.assertFalse(kept & skipped)
         # Untagged checks and checks needing an undecided flag are always kept.
@@ -115,23 +115,23 @@ class RenderReportTest(unittest.TestCase):
              "quote": "q", "surface": "asc", "verify": "", "fix": "", "requires": []},
         ]}
         cpath = os.path.join(tmp, "checks.json")
-        json.dump(checks, open(cpath, "w"))
+        json.dump(checks, open(cpath, "w", encoding="utf-8"))
         os.makedirs(os.path.join(tmp, "verdicts"))
         os.makedirs(os.path.join(tmp, "fixes"))
         json.dump([
             {"id": "A-01", "verdict": "FAIL", "location": "App/Paywall.swift:10", "reason": "same place"},
             {"id": "A-02", "verdict": "FAIL", "location": "App/Paywall.swift:10; other.swift:3", "reason": "same place"},
             {"id": "A-03", "verdict": "FAIL", "location": "App/Info.plist:4", "reason": "elsewhere"},
-        ], open(os.path.join(tmp, "verdicts", "audit-000.json"), "w"))
+        ], open(os.path.join(tmp, "verdicts", "audit-000.json"), "w", encoding="utf-8"))
         json.dump([{"id": "A-03", "status": "fixed", "files": ["App/Info.plist"], "summary": "s"}],
-                  open(os.path.join(tmp, "fixes", "fix-000.json"), "w"))
-        json.dump({"id": "A-03", "reverified": True}, open(os.path.join(tmp, "fixes", "reverify-A-03.json"), "w"))
+                  open(os.path.join(tmp, "fixes", "fix-000.json"), "w", encoding="utf-8"))
+        json.dump({"id": "A-03", "reverified": True}, open(os.path.join(tmp, "fixes", "reverify-A-03.json"), "w", encoding="utf-8"))
         source = os.path.join(SKILL, "source", "app-review-guidelines.md")
         run("render_report.py", tmp, cpath, source)
-        results = {r["id"]: r["verdict"] for r in json.load(open(os.path.join(tmp, "results.json")))["results"]}
+        results = {r["id"]: r["verdict"] for r in json.load(open(os.path.join(tmp, "results.json"), encoding="utf-8"))["results"]}
         self.assertEqual(results["A-03"], "FIXED")  # fixed and re-verified
         self.assertEqual(results["A-04"], "ASC")    # asc check without a browser verdict
-        report = open(os.path.join(tmp, "PREFLIGHT_REPORT.md")).read()
+        report = open(os.path.join(tmp, "PREFLIGHT_REPORT.md"), encoding="utf-8").read()
         self.assertIn("1 issue(s) from 2 failed check(s)", report)  # A-01 and A-02 merged
 
 
