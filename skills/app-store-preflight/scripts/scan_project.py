@@ -145,6 +145,12 @@ def load_plist(path):
         return None
 
 
+def info_plist_entry(path, pl):
+    usage = {k: v for k, v in pl.items() if k.endswith("UsageDescription")}
+    interesting = {k: pl[k] for k in pl if k in INFO_PLIST_KEYS_OF_INTEREST}
+    return {"path": path, "usageDescriptions": usage, "keys": interesting}
+
+
 def grep(text, pattern):
     hits = []
     for i, line in enumerate(text.splitlines(), 1):
@@ -220,6 +226,8 @@ def main():
     }
 
     sources = []
+    expo_app_jsons = []
+    expo_dynamic_configs = []
     for path in walk(root):
         name = os.path.basename(path)
         ext = os.path.splitext(name)[1]
@@ -237,9 +245,7 @@ def main():
         elif name == "Info.plist" or (ext == ".plist" and name.endswith("-Info.plist")):
             pl = load_plist(path)
             if isinstance(pl, dict):
-                usage = {k: v for k, v in pl.items() if k.endswith("UsageDescription")}
-                interesting = {k: pl[k] for k in pl if k in INFO_PLIST_KEYS_OF_INTEREST}
-                facts["infoPlists"].append({"path": r, "usageDescriptions": usage, "keys": interesting})
+                facts["infoPlists"].append(info_plist_entry(r, pl))
         elif ext == ".entitlements":
             pl = load_plist(path)
             if isinstance(pl, dict):
@@ -285,6 +291,10 @@ def main():
             facts["projectTypes"].append("flutter")
             for m in re.finditer(r"^  ([a-z0-9_]+):\n(?:    .*\n)*?    version: \"([^\"]+)\"", read_text(path) or "", re.M):
                 facts["dependencies"]["pub"].append({"name": m.group(1), "version": m.group(2)})
+        elif name == "app.json":
+            expo_app_jsons.append((path, r))
+        elif name in ("app.config.js", "app.config.ts"):
+            expo_dynamic_configs.append(r)
         elif ext == ".storekit":
             facts["storeKitConfigs"].append(r)
         elif name == "Contents.json" and ".appiconset" in r:
@@ -322,6 +332,23 @@ def main():
     if any(os.path.basename(p) == "Package.swift" for p in sources) or os.path.exists(os.path.join(root, "Package.swift")):
         facts["projectTypes"].append("swiftpm")
     facts["projectTypes"] = sorted(set(facts["projectTypes"]))
+
+    if "expo" in facts["projectTypes"]:
+        # Expo writes expo.ios.infoPlist into the generated Info.plist at prebuild.
+        for path, r in expo_app_jsons:
+            try:
+                data = json.loads(read_text(path) or "{}")
+            except json.JSONDecodeError:
+                facts["notes"].append(f"Could not parse {r}")
+                continue
+            expo = data.get("expo") if isinstance(data, dict) else None
+            ios = expo.get("ios") if isinstance(expo, dict) else None
+            pl = ios.get("infoPlist") if isinstance(ios, dict) else None
+            if isinstance(pl, dict):
+                facts["infoPlists"].append(info_plist_entry(r + "#expo.ios.infoPlist", pl))
+        # Dynamic configs are code: never executed or imported here.
+        for r in expo_dynamic_configs:
+            facts["notes"].append(f"{r} exists and was not read; Info.plist values it sets are not in these facts.")
     facts["counts"]["sourceFiles"] = len(sources)
 
     texts = {}
