@@ -11,6 +11,7 @@
 [![App Review Guidelines: Oct 16, 2026](https://img.shields.io/badge/guidelines-Oct%2016%2C%202026-0969da?style=for-the-badge&logo=apple&logoColor=white&labelColor=24292f)](https://developer.apple.com/app-store/review/guidelines/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-18794e?style=for-the-badge&labelColor=24292f)](#license)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757?style=for-the-badge&labelColor=24292f)](#installation)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-ilanuzan-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black&labelColor=24292f)](https://buymeacoffee.com/ilanuzan)
 
 App Store Preflight is a Claude Code plugin that reviews your app against **every App Store Review Guideline** and **every App Store Connect submission requirement** before you submit. It marks each of its **1,774 checks** ✅ or ❌ with `file:line` evidence from your code, compares your App Store Connect listing with the app, and then **fixes what fails**.
 
@@ -81,11 +82,9 @@ This README tracks `main`. Changes listed under [Unreleased](CHANGELOG.md#unrele
 
 App Store Preflight is free and open source. If it saved you a rejection, you can help keep the checks current every time Apple changes its rules.
 
-<!-- Buy Me a Coffee button: add the username, then uncomment.
-<a href="https://buymeacoffee.com/BMC_USERNAME">
+<a href="https://buymeacoffee.com/ilanuzan">
   <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Support App Store Preflight on Buy Me a Coffee" width="217" />
 </a>
--->
 
 - ⭐ **Star the repo** so other developers find it.
 - 🚫 **Share a rejection** preflight missed, so the next release catches it.
