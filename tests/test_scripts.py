@@ -10,6 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILL = os.path.join(ROOT, "skills", "app-store-preflight")
 SCRIPTS = os.path.join(SKILL, "scripts")
 FIXTURE = os.path.join(ROOT, "tests", "fixtures", "MiniApp")
+EXPO_FIXTURE = os.path.join(ROOT, "tests", "fixtures", "ExpoApp")
 
 
 def run(script, *args):
@@ -55,6 +56,27 @@ class ScanProjectTest(unittest.TestCase):
 
     def test_bundle_id_build_setting(self):
         self.assertIn("com.example.miniapp", self.facts["buildSettings"]["PRODUCT_BUNDLE_IDENTIFIER"])
+
+
+class ScanExpoTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp()
+        cls.facts_path = os.path.join(cls.tmp, "facts.json")
+        run("scan_project.py", EXPO_FIXTURE, cls.facts_path)
+        with open(cls.facts_path) as f:
+            cls.facts = json.load(f)
+
+    def test_app_json_info_plist(self):
+        self.assertIn("expo", self.facts["projectTypes"])
+        values = self.facts["purposeStrings"]["values"]["NSCameraUsageDescription"]
+        self.assertEqual(values[0]["source"], "app.json#expo.ios.infoPlist")
+        self.assertIn("scans receipts", values[0]["value"])
+        plist = next(p for p in self.facts["infoPlists"] if p["path"] == "app.json#expo.ios.infoPlist")
+        self.assertIs(plist["keys"]["ITSAppUsesNonExemptEncryption"], False)
+
+    def test_dynamic_config_noted_not_read(self):
+        self.assertTrue(any(n.startswith("app.config.js exists and was not read") for n in self.facts["notes"]))
 
 
 class ChecksTest(unittest.TestCase):

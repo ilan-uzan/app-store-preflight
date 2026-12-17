@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "ExpoApp",
+    "slug": "expo-app",
+    "ios": {
+      "bundleIdentifier": "com.example.expoapp",
+      "infoPlist": {
+        "NSCameraUsageDescription": "ExpoApp scans receipts you choose so you can file them.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    }
+  }
+}
