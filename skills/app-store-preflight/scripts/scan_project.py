@@ -131,7 +131,8 @@ def read_text(path):
     try:
         if os.path.getsize(path) > MAX_FILE_BYTES:
             return None
-        with open(path, encoding="utf-8", errors="replace") as f:
+        # utf-8-sig drops a leading byte order mark, so JSON saved by Windows editors still parses.
+        with open(path, encoding="utf-8-sig", errors="replace") as f:
             return f.read()
     except OSError:
         return None

@@ -10,7 +10,13 @@ Check changes are listed with their check ID, so you can look one up with `scrip
 
 ### Added
 
+- **Expo support:** the scanner reads Info.plist keys and purpose strings from `app.json` (`expo.ios.infoPlist`), so Expo apps no longer show empty purpose strings before prebuild. `app.config.js` and `app.config.ts` are noted but never executed ([#6](https://github.com/ilan-uzan/app-store-preflight/pull/6), closes [#1](https://github.com/ilan-uzan/app-store-preflight/issues/1)). Thanks [@kaviyarasu-codes](https://github.com/kaviyarasu-codes)!
 - **IAP-129**: a promotional image must represent the In-App Purchase or offer it promotes. Added from a real rejection of a win-back offer image, and quotes App Store Connect Help. Total checks: **1,774**.
+
+### Fixed
+
+- The test suite passes on Windows: tests open files as UTF-8 instead of the system default encoding ([#8](https://github.com/ilan-uzan/app-store-preflight/pull/8), closes [#7](https://github.com/ilan-uzan/app-store-preflight/issues/7)). Thanks [@kaviyarasu-codes](https://github.com/kaviyarasu-codes)!
+- The scanner reads JSON files saved with a UTF-8 byte order mark, which some Windows editors add. Before, such an `app.json` or `package.json` failed to parse.
 
 ## [1.2.0] - 2026-10-30
 

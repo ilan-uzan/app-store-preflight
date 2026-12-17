@@ -1,6 +1,7 @@
 """Tests for the skill's scripts. Run: python3 -I -m unittest discover -s tests -v"""
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -64,7 +65,7 @@ class ScanExpoTest(unittest.TestCase):
         cls.tmp = tempfile.mkdtemp()
         cls.facts_path = os.path.join(cls.tmp, "facts.json")
         run("scan_project.py", EXPO_FIXTURE, cls.facts_path)
-        with open(cls.facts_path) as f:
+        with open(cls.facts_path, encoding="utf-8") as f:
             cls.facts = json.load(f)
 
     def test_app_json_info_plist(self):
@@ -77,6 +78,22 @@ class ScanExpoTest(unittest.TestCase):
 
     def test_dynamic_config_noted_not_read(self):
         self.assertTrue(any(n.startswith("app.config.js exists and was not read") for n in self.facts["notes"]))
+
+    def test_app_json_with_bom(self):
+        # Some Windows editors save JSON with a UTF-8 byte order mark.
+        tmp = tempfile.mkdtemp()
+        app = os.path.join(tmp, "app")
+        shutil.copytree(EXPO_FIXTURE, app)
+        path = os.path.join(app, "app.json")
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        with open(path, "w", encoding="utf-8-sig") as f:
+            f.write(text)
+        out = os.path.join(tmp, "facts.json")
+        run("scan_project.py", app, out)
+        with open(out, encoding="utf-8") as f:
+            facts = json.load(f)
+        self.assertIn("NSCameraUsageDescription", facts["purposeStrings"]["values"])
 
 
 class ChecksTest(unittest.TestCase):

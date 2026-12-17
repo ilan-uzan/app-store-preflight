@@ -305,11 +305,11 @@ python3 -I skills/app-store-preflight/scripts/show_checks.py /tmp/checks.json 5.
 
 Open work is tracked in [issues](https://github.com/ilan-uzan/app-store-preflight/issues). Highlights:
 
-- [ ] Read purpose strings from Expo `app.json` ([#1](https://github.com/ilan-uzan/app-store-preflight/issues/1)): PR [#6](https://github.com/ilan-uzan/app-store-preflight/pull/6) by @kaviyarasu-codes in review
+- [x] Read purpose strings from Expo `app.json` ([#1](https://github.com/ilan-uzan/app-store-preflight/issues/1)): merged in [#6](https://github.com/ilan-uzan/app-store-preflight/pull/6), thanks @kaviyarasu-codes
 - [ ] Confirm App Store Connect field labels against the live UI ([#3](https://github.com/ilan-uzan/app-store-preflight/issues/3))
 - [ ] Show an estimate of agents and time before launching a run ([#4](https://github.com/ilan-uzan/app-store-preflight/issues/4))
 - [ ] Review tvOS- and macOS-specific coverage ([#5](https://github.com/ilan-uzan/app-store-preflight/issues/5))
-- [ ] Make the test suite pass on Windows ([#7](https://github.com/ilan-uzan/app-store-preflight/issues/7)): PR [#8](https://github.com/ilan-uzan/app-store-preflight/pull/8) by @kaviyarasu-codes, approved
+- [x] Make the test suite pass on Windows ([#7](https://github.com/ilan-uzan/app-store-preflight/issues/7)): merged in [#8](https://github.com/ilan-uzan/app-store-preflight/pull/8), thanks @kaviyarasu-codes
 
 ## Contributing
 
