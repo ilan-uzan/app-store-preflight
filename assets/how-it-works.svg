@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-label="How App Store Preflight works: scanner, profiler, auditors, App Store Connect agent, Simulator run, skeptics, fixers, report">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#7d8fb3"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1526"/>
+      <stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .box { fill: #16223a; stroke: #2a3a5c; stroke-width: 1.5; }
+    .t { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #ffffff; font-size: 20px; font-weight: 700; }
+    .s { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #9fb2d6; font-size: 14px; }
+    .tag { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+    .line { stroke: #7d8fb3; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+  </style>
+
+  <rect width="1280" height="560" rx="24" fill="url(#bg)"/>
+
+  <!-- 1 scanner -->
+  <g transform="translate(40 60)">
+    <rect class="box" width="220" height="120" rx="14"/>
+    <rect x="16" y="16" width="64" height="22" rx="11" fill="#4fa8ff" fill-opacity="0.18"/>
+    <text class="tag" x="28" y="32" fill="#4fa8ff">STEP 1</text>
+    <text class="t" x="16" y="68">Scanner</text>
+    <text class="s" x="16" y="92">Info.plist, purpose strings,</text>
+    <text class="s" x="16" y="110">manifests, SDKs, StoreKit</text>
+  </g>
+  <!-- 2 profiler -->
+  <g transform="translate(300 60)">
+    <rect class="box" width="220" height="120" rx="14"/>
+    <rect x="16" y="16" width="64" height="22" rx="11" fill="#4fa8ff" fill-opacity="0.18"/>
+    <text class="tag" x="28" y="32" fill="#4fa8ff">STEP 2</text>
+    <text class="t" x="16" y="68">Profiler + planner</text>
+    <text class="s" x="16" y="92">What the app really does,</text>
+    <text class="s" x="16" y="110">so N/A checks are skipped</text>
+  </g>
+  <line class="line" x1="260" y1="120" x2="296" y2="120"/>
+
+  <!-- 3 parallel -->
+  <g transform="translate(600 20)">
+    <rect class="box" width="300" height="84" rx="14"/>
+    <text class="t" x="16" y="38">Auditors × N</text>
+    <text class="s" x="16" y="62">One per batch, with file:line evidence</text>
+  </g>
+  <g transform="translate(600 118)">
+    <rect class="box" width="300" height="84" rx="14"/>
+    <text class="t" x="16" y="38">App Store Connect agent</text>
+    <text class="s" x="16" y="62">Read-only, compares listing with code</text>
+  </g>
+  <g transform="translate(600 216)">
+    <rect class="box" width="300" height="84" rx="14" stroke-dasharray="6 5"/>
+    <text class="t" x="16" y="38">Simulator run</text>
+    <text class="s" x="16" y="62">Optional: build, launch, walk flows</text>
+  </g>
+  <path class="line" d="M520 120 C 560 120, 560 62, 596 62"/>
+  <line class="line" x1="520" y1="140" x2="596" y2="160"/>
+  <path class="line" d="M520 160 C 560 160, 560 258, 596 258"/>
+  <g transform="translate(548 330)"><text class="tag" x="0" y="0" fill="#4fa8ff">STEP 3 · IN PARALLEL</text></g>
+
+  <!-- 4 skeptics -->
+  <g transform="translate(980 118)">
+    <rect class="box" width="260" height="120" rx="14" stroke="#ffb547" stroke-opacity="0.6"/>
+    <rect x="16" y="16" width="64" height="22" rx="11" fill="#ffb547" fill-opacity="0.18"/>
+    <text class="tag" x="28" y="32" fill="#ffb547">STEP 4</text>
+    <text class="t" x="16" y="68">Skeptics</text>
+    <text class="s" x="16" y="92">Try to prove every failure</text>
+    <text class="s" x="16" y="110">and warning wrong</text>
+  </g>
+  <path class="line" d="M900 62 C 940 62, 940 150, 976 158"/>
+  <line class="line" x1="900" y1="160" x2="976" y2="176"/>
+  <path class="line" d="M900 258 C 940 258, 940 210, 976 200"/>
+
+  <!-- 5 fixers -->
+  <g transform="translate(700 400)">
+    <rect class="box" width="300" height="120" rx="14" stroke="#36d399" stroke-opacity="0.6"/>
+    <rect x="16" y="16" width="64" height="22" rx="11" fill="#36d399" fill-opacity="0.18"/>
+    <text class="tag" x="28" y="32" fill="#36d399">STEP 5</text>
+    <text class="t" x="16" y="68">Fixers → build → re-verify</text>
+    <text class="s" x="16" y="92">Audit + fix mode, on a new branch,</text>
+    <text class="s" x="16" y="110">one fixer at a time</text>
+  </g>
+  <path class="line" d="M1110 238 C 1110 330, 1060 460, 1004 460"/>
+
+  <!-- 6 report -->
+  <g transform="translate(300 400)">
+    <rect width="320" height="120" rx="14" fill="#1b2d4f" stroke="#4fa8ff" stroke-width="1.5"/>
+    <rect x="16" y="16" width="64" height="22" rx="11" fill="#4fa8ff" fill-opacity="0.18"/>
+    <text class="tag" x="28" y="32" fill="#4fa8ff">RESULT</text>
+    <text class="t" x="16" y="68">PREFLIGHT_REPORT.md</text>
+    <text class="s" x="16" y="92">Status, blocking issues, fixes,</text>
+    <text class="s" x="16" y="110">draft notes for App Review</text>
+  </g>
+  <line class="line" x1="700" y1="460" x2="624" y2="460"/>
+</svg>

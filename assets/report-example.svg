@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Example preflight report: not ready, one blocking issue under guideline 5.6">
+  <style>
+    .f { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .h1 { font-size: 30px; font-weight: 800; fill: #e6edf3; }
+    .h2 { font-size: 21px; font-weight: 700; fill: #e6edf3; }
+    .b { font-size: 16px; fill: #c9d1d9; }
+    .k { font-size: 16px; font-weight: 700; fill: #e6edf3; }
+    .th { font-size: 14px; font-weight: 700; fill: #8b949e; }
+    .td { font-size: 15px; fill: #c9d1d9; }
+  </style>
+
+  <!-- window -->
+  <rect width="1280" height="640" rx="18" fill="#0d1117"/>
+  <rect width="1280" height="44" rx="18" fill="#161b22"/>
+  <rect y="26" width="1280" height="18" fill="#161b22"/>
+  <circle cx="28" cy="22" r="7" fill="#ff5f57"/><circle cx="52" cy="22" r="7" fill="#febc2e"/><circle cx="76" cy="22" r="7" fill="#28c840"/>
+  <text class="m" x="640" y="27" font-size="14" fill="#8b949e" text-anchor="middle">.preflight/2026-10-30T14-02/PREFLIGHT_REPORT.md</text>
+  <rect x="1120" y="12" width="140" height="22" rx="11" fill="#30363d"/>
+  <text class="f" x="1190" y="28" font-size="12" font-weight="700" fill="#8b949e" text-anchor="middle">EXAMPLE REPORT</text>
+
+  <g class="f" transform="translate(56 100)">
+    <text class="h1" y="0">App Store Preflight Report — Example App</text>
+
+    <text class="k" y="44">Status:</text>
+    <rect x="66" y="26" width="392" height="26" rx="6" fill="#ff5c6c" fill-opacity="0.15"/>
+    <text x="78" y="44" font-size="16" font-weight="700" fill="#ff7b85">NOT READY — 1 failed check(s) to fix</text>
+    <text class="k" y="76">Guidelines version:</text><text class="b" x="160" y="76">App Review Guidelines, Last Updated October 16, 2026</text>
+
+    <!-- counts -->
+    <g transform="translate(0 100)">
+      <rect width="170" height="64" rx="10" fill="#161b22" stroke="#30363d"/>
+      <text x="16" y="28" font-size="22" font-weight="800" fill="#36d399">1,421</text><text x="16" y="50" font-size="13" fill="#8b949e">pass</text>
+      <rect x="184" width="170" height="64" rx="10" fill="#161b22" stroke="#ff5c6c" stroke-opacity="0.6"/>
+      <text x="200" y="28" font-size="22" font-weight="800" fill="#ff7b85">1</text><text x="200" y="50" font-size="13" fill="#8b949e">fail</text>
+      <rect x="368" width="170" height="64" rx="10" fill="#161b22" stroke="#30363d"/>
+      <text x="384" y="28" font-size="22" font-weight="800" fill="#ffb547">6</text><text x="384" y="50" font-size="13" fill="#8b949e">warnings</text>
+      <rect x="552" width="170" height="64" rx="10" fill="#161b22" stroke="#30363d"/>
+      <text x="568" y="28" font-size="22" font-weight="800" fill="#4fa8ff">58</text><text x="568" y="50" font-size="13" fill="#8b949e">App Store Connect checks</text>
+      <rect x="736" width="170" height="64" rx="10" fill="#161b22" stroke="#30363d"/>
+      <text x="752" y="28" font-size="22" font-weight="800" fill="#c9d1d9">11</text><text x="752" y="50" font-size="13" fill="#8b949e">only you can confirm</text>
+      <rect x="920" width="248" height="64" rx="10" fill="#161b22" stroke="#30363d"/>
+      <text x="936" y="28" font-size="22" font-weight="800" fill="#8b949e">277</text><text x="936" y="50" font-size="13" fill="#8b949e">not applicable to this app</text>
+    </g>
+
+    <!-- blocking -->
+    <text class="h2" y="222">Blocking issues: 1 issue(s) from 1 failed check(s)</text>
+    <line x1="0" y1="236" x2="1168" y2="236" stroke="#30363d"/>
+    <g transform="translate(0 246)">
+      <rect width="1168" height="36" fill="#161b22"/>
+      <text class="th" x="14" y="23">#</text>
+      <text class="th" x="46" y="23">Issue</text>
+      <text class="th" x="420" y="23">Guideline</text>
+      <text class="th" x="640" y="23">Evidence</text>
+      <text class="th" x="880" y="23">How to fix</text>
+      <rect y="36" width="1168" height="96" fill="#0d1117" stroke="#30363d"/>
+      <text class="td" x="14" y="64">1</text>
+      <text class="td" x="46" y="64">The paywall's "Close" button opens a</text>
+      <text class="td" x="46" y="86">discount offer instead of dismissing,</text>
+      <text class="td" x="46" y="108">and "Not now" loops back to it</text>
+      <text class="td" x="420" y="64">5.6 Developer Code</text>
+      <text class="td" x="420" y="86">of Conduct</text>
+      <text class="m" x="640" y="64" font-size="14" fill="#4fa8ff">PaywallView.swift:212</text>
+      <text class="m" x="640" y="86" font-size="14" fill="#8b949e">check 5.6-07</text>
+      <text class="td" x="880" y="64">Make Close dismiss the</text>
+      <text class="td" x="880" y="86">paywall; show any offer</text>
+      <text class="td" x="880" y="108">only as its own choice</text>
+    </g>
+
+    <text class="f" y="420" font-size="15" fill="#8b949e">Skeptic verdict: upheld. The failure was cross-examined and survived.</text>
+    <text class="h2" y="470">Draft notes for App Review</text>
+    <rect y="486" width="1168" height="40" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text class="m" x="16" y="512" font-size="14" fill="#c9d1d9">Demo account: provided in App Review Information. Subscriptions can be restored from Settings → Restore Purchases.</text>
+  </g>
+</svg>
